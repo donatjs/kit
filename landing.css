@@ -1,0 +1,189 @@
+/* landing.css - pelengkap landing generik (landing.js). Pustaka bersama: hanya variabel tema (tanpa hex), dimuat SETELAH style.css.
+   Gaya dasar landing (.lp-*), kartu (.card.shadow), tombol, dan faq sudah ada di style.css dan donat.css; di sini hanya yang belum ada. */
+
+/* font landing (gaya index.html DonatJS): judul Bricolage Grotesque, isi Plus Jakarta Sans, label dan angka JetBrains Mono.
+   Dimuat dari sini (@import harus aturan pertama); variabel hanya berlaku di dalam .lp-solo. Kegagalan memuat = font cadangan sistem. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+.lp-solo {
+  --f-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --f-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--f-body);
+}
+.lp-solo button, .lp-solo input, .lp-solo select, .lp-solo textarea { font-family: inherit; }
+.lp-solo h1, .lp-solo h2, .lp-solo h3 { font-family: var(--f-display); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.lp-solo h1 em, .lp-solo h2 em { font-style: normal; color: var(--pColor); }
+.lp-solo .lp-slide-text h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; line-height: .98; }
+.lp-solo .lp-section h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 800; }
+.lp-solo .lp-pill { font-family: var(--f-mono); font-weight: 500; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.lp-solo .kpi-val { font-family: var(--f-display); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.lp-solo .lp-diam td:first-child, .lp-solo .lp-foot, .lp-angka small { font-family: var(--f-mono); }
+.lp-angka small { font-size: .82rem; }
+
+/* warna tombol aksi (data-action) mengikuti palet di dalam landing: style.css memberi Info biru tetap dan Add hijau tetap, yang tidak serasi dengan palet lain.
+   Hanya berlaku di .lp-solo, jadi aplikasi CRUD tetap memakai warna fungsi (hijau, merah, abu-abu). */
+.lp-solo { --aksi-info: var(--pColor); --aksi-add: var(--pColor); --aksi-edit: var(--pDarkColor); }
+
+/* dua tombol di bawah teks bagian (bagian[].tombol) */
+.lp-aksi-sec { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.lp-aksi-sec .lp-btn { min-height: 48px; padding: .7rem 1.25rem; border-radius: 12px; border: 2px solid var(--pColor); font-weight: 700; font-size: 1rem; cursor: pointer; }
+.lp-aksi-sec .lp-btn-garis { background: transparent; color: var(--pColor); }
+
+/* simulasi "coba": ukuran dan warna bisa diubah lewat variabel ini (nilai awal mengikuti index.html DonatJS) */
+.lp-solo {
+  --simNoUkuran: 3.4rem;      /* nomor yang sedang dipanggil */
+  --simNoWarna: var(--pColor);
+  --simLabelUkuran: .72rem;   /* SEDANG DIPANGGIL */
+  --simLabelWarna: var(--pMuted);
+  --simCatatanUkuran: .8rem;  /* catatan di bawah tombol */
+  --simCatatanWarna: var(--pMuted);
+}
+#lp-sim-isi > small:first-child { display: block; margin-bottom: 8px; font: 500 var(--simLabelUkuran)/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--simLabelWarna); }
+#lp-sim-isi .kpi-val { font-size: var(--simNoUkuran); line-height: 1; color: var(--simNoWarna); }
+#lp-sim-isi .kpi-val small { margin-left: 10px; font: 600 1rem/1 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--pMuted); }
+#lp-sim-isi td:first-child { font-family: var(--f-mono); font-size: .88rem; }
+#lp-sim-isi > small:last-child { display: block; margin-top: 12px; font: 400 var(--simCatatanUkuran)/1.6 var(--f-body); color: var(--simCatatanWarna); }
+#lp-sim-isi > small:last-child a { color: var(--pColor); font-weight: 700; }
+.lp-solo .lp-btn { font-weight: 700; }
+.lp-solo .lp-kode { font-family: var(--f-mono); }
+
+/* latar ikon hero (slides[].ikonPos: ka | kb | ki; ikon = latar atau art): besar, samar, terpotong tepi */
+.lp-slide-art { position: relative; }
+.lp-hero-bg { position: absolute; z-index: 0; width: 520px; height: 520px; pointer-events: none; top: -160px; right: -200px; }
+.lp-hero-bg.ik-kb { top: auto; bottom: -200px; }
+.lp-hero-bg.ik-ki { right: auto; left: -200px; }
+.lp-hero-bg svg { width: 100%; height: 100%; }
+.lp-hero-bg .svg-p { fill: var(--pColor); fill-opacity: .1; stroke: none; animation: none !important; }
+.lp-slide-art > .lp-ikon { position: relative; z-index: 1; }
+@media screen and (max-width: 900px) { .lp-hero-bg { width: 360px; height: 360px; top: -100px; right: -140px; } }
+
+/* logo navbar (appLanding.logo) */
+.lp-logo { display: inline-block; vertical-align: middle; margin-right: 10px; line-height: 0; }
+.lp-logo svg { width: 28px; height: 28px; }
+.lp-logo .svg-p { fill: var(--pColor); stroke: none; }
+
+/* latar ikon besar per bagian (bagian[].latar + latarPos): samar, terpotong tepi; isi bagian tetap di atasnya */
+.lp-section:has(> .lp-latar) { position: relative; overflow: hidden; }
+.lp-section > .lp-latar { position: absolute; z-index: 0; width: 520px; height: 520px; top: -160px; right: -200px; pointer-events: none; }
+.lp-section > .lp-latar.ik-kb { top: auto; bottom: -200px; }
+.lp-section > .lp-latar.ik-ki { right: auto; left: -200px; }
+.lp-latar svg { width: 100%; height: 100%; }
+.lp-latar .svg-p { fill: var(--pColor); fill-opacity: .1; stroke: none; animation: none !important; }
+.lp-section:has(> .lp-latar) > :not(.lp-latar) { position: relative; z-index: 1; }
+@media screen and (max-width: 900px) { .lp-section > .lp-latar { width: 360px; height: 360px; top: -100px; right: -140px; } }
+
+/* tanpa sidebar: halaman penuh, menu atas menempel di puncak (style.css menyisakan ruang untuk bar menu ponsel) */
+.main:has(.lp-solo) { padding-top: 0; padding-bottom: 0; }
+@media screen and (max-width: 700px) and (min-width: 451px) {
+  .lp-solo .lp-nav { top: 0; }
+  .lp-solo .lp-section, .lp-solo .lp-cta { scroll-margin-top: 72px; }
+}
+.lp-solo .lp-pill + h2 { margin-top: 10px; }
+.lp-solo .lp-sub { margin-top: 12px; }
+
+/* angka: empat kartu KPI, dua kolom di layar sempit (pola #stat-cards di style.css) */
+.lp-angka { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 24px; }
+.lp-angka > [class*='col-'] { width: auto; float: none; }
+@media screen and (max-width: 900px) { .lp-angka { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lp-solo .kpi-val small { font-size: .55em; font-weight: 400; color: var(--pMuted); }
+
+/* kartu: daftar bercentang, paket pilihan, kartu berdampingan */
+.lp-solo .lp-banding, .lp-solo .card-container { margin-top: 20px; }
+.lp-ul { margin: 0 0 12px; padding: 0; flex-grow: 1; }
+.lp-ul li { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; }
+.lp-ul li svg { margin-top: 2px; }
+.lp-ul li.tidak, .lp-ul.coret li { color: var(--pMuted); }
+.lp-ul.coret li { text-decoration: line-through; }
+.card.lp-pick { border: 3px solid var(--pColor); }
+/* kartu berisi kontrol (simulasi): tanpa efek denyut saat kursor di atasnya, supaya tombol tidak bergerak */
+.card.lp-diam:hover { animation: none; }
+
+/* ikon latar kartu: opasitas dan rotasi dibaca dari variabel pada .card (--ikonOpa, --ikonPutar; diisi landing.js dari ikonOpasitas dan ikonPutar).
+   Nilai bawaan sama dengan donat.css (opasitas .2, rotasi -15deg), jadi konfigurasi tanpa opsi ikon tidak berubah tampilannya. */
+.card > svg { opacity: var(--ikonOpa, .2) !important; transform: rotate(var(--ikonPutar, -15deg)) !important; }
+
+/* posisi ikon latar kartu (appLanding.ikonPos / ikonPos per bagian atau item): kb = kanan bawah (bawaan donat.css), ka = kanan atas, ki = kiri atas.
+   Selektor .card.ik-* lebih spesifik dari .card > svg, jadi menang atas bottom/right/transform !important bawaan. Posisi baru = satu aturan di sini. */
+.card.ik-ka > svg { top: -30px; bottom: auto; right: -30px; left: auto; transform: rotate(var(--ikonPutar, 15deg)) !important; }
+.card.ik-ki > svg { top: -30px; bottom: auto; left: -30px; right: auto; transform: rotate(var(--ikonPutar, -15deg)) !important; }
+
+/* kartu ajakan (.lp-cta): ikon latar besar, tanpa rotasi, terpotong tepi kartu; teks tetap di atas ikon */
+.lp-cta { position: relative; overflow: hidden; }
+.lp-cta > * { position: relative; z-index: 1; }
+.lp-cta > svg { position: absolute; z-index: 0; width: 460px; height: 460px; right: -60px; bottom: -150px; top: auto; left: auto; transform: none; filter: none; pointer-events: none; }
+.lp-cta > svg .svg-p { fill: var(--pButtonColor); fill-opacity: .18; stroke: none; animation: none !important; }
+.lp-cta.ik-ka > svg { top: -150px; bottom: auto; }
+.lp-cta.ik-ki > svg { top: -150px; bottom: auto; left: -60px; right: auto; }
+@media screen and (max-width: 450px) {
+  .lp-cta > svg { width: 280px; height: 280px; right: -70px; bottom: -90px; }
+  .lp-cta.ik-ka > svg { top: -90px; bottom: auto; }
+  .lp-cta.ik-ki > svg { top: -90px; bottom: auto; left: -70px; right: auto; }
+}
+
+/* katalog: baris filter, tag di luar jangkauan, kaki halaman */
+.lp-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.lp-filter select.input, .lp-filter input.input { width: auto; }
+.lp-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.lp-tags span { padding: 8px 14px; border: 2px dashed var(--pBorder); border-radius: 10px; color: var(--pMuted); font-weight: 600; }
+.lp-foot { margin: 32px 0 8px; text-align: center; color: var(--pMuted); font-size: .9rem; }
+.lp-foot a { color: var(--pColor); text-decoration: none; }
+.lp-foot a:hover { text-decoration: underline; }
+
+/* cara kerja: blok kode (pohon berkas, cuplikan config) */
+.lp-kode { margin: 14px 0 0; padding: 14px 16px; overflow-x: auto; white-space: pre; border-radius: 10px; background: var(--pDarkColor); color: var(--pButtonColor); font: .85rem/1.7 ui-monospace, Menlo, Consolas, monospace; }
+.lp-solo .card .artikel > .badge { align-self: flex-start; padding: 1px 10px; }
+
+/* ---- tema (appLanding.tema): font, sudut, kartu; palet ada di style.css (body[data-palet]) ----
+   Semua aturan dipicu atribut pada .lp-solo, jadi tanpa appLanding.tema tampilan tidak berubah. */
+.lp-solo[data-font="serif"] { --f-display: Georgia, "Times New Roman", serif; }
+.lp-solo[data-font="mono"] { --f-display: var(--f-mono); --f-body: var(--f-mono); }
+
+.lp-solo[data-sudut="tajam"] { --rKartu: 2px; --rTombol: 2px; --rBesar: 4px; }
+.lp-solo[data-sudut="bulat"] { --rKartu: 24px; --rTombol: 999px; --rBesar: 32px; }
+.lp-solo[data-sudut] .card, .lp-solo[data-sudut] .lp-kode, .lp-solo[data-sudut] .lp-tags span, .lp-solo[data-sudut] .lp-about li { border-radius: var(--rKartu); }
+.lp-solo[data-sudut] .lp-btn, .lp-solo[data-sudut] .lp-aksi-sec .lp-btn, .lp-solo[data-sudut] .button { border-radius: var(--rTombol); }
+.lp-solo[data-sudut] .lp-slider, .lp-solo[data-sudut] .lp-cta { border-radius: var(--rBesar); }
+
+.lp-solo[data-kartu="datar"] .card.shadow:not(.lp-pick) { box-shadow: none; border: 0; background: var(--pLightColor); }
+.lp-solo[data-kartu="garis"] .card.shadow:not(.lp-pick) { box-shadow: none; border: 2px solid var(--pBorder); }
+.lp-solo[data-kartu="datar"] .card:hover, .lp-solo[data-kartu="garis"] .card:hover { box-shadow: none; }
+
+/* ---- layout hero (appLanding.hero.layout atau slides[].layout): split = bawaan, tanpa kelas ----
+   Di tengah, polos, dan foto, ikon besar (art) disembunyikan, termasuk latar ikonPos. */
+.lp-slide.lh-tengah .lp-slide-art, .lp-slide.lh-polos .lp-slide-art, .lp-slide.lh-foto .lp-slide-art { display: none; }
+.lp-slide.lh-tengah { justify-content: center; text-align: center; }
+.lp-slide.lh-tengah .lp-slide-text { flex: 0 1 720px; max-width: 720px; }
+.lp-slide.lh-tengah .lp-slide-text p { margin-left: auto; margin-right: auto; }
+.lp-slide.lh-tengah .lp-aksi { justify-content: center; }
+.lp-slide.lh-polos .lp-slide-text, .lp-slide.lh-foto .lp-slide-text { flex: 0 1 680px; max-width: 680px; }
+
+/* hero foto: gambar penuh + lapisan warna tema agar teks putih tetap terbaca; gradien slide (v0, v1, v2) jadi cadangan bila gambar gagal dimuat */
+.lp-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.lp-slide.lh-foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--pDarkColor) calc(var(--lpGelap, .88) * 100%), transparent), color-mix(in srgb, var(--pDarkColor) calc(var(--lpGelap, .88) * 45%), transparent)); }
+.lp-slide.lh-foto > .lp-slide-text { position: relative; z-index: 2; }
+@media screen and (max-width: 700px) { .lp-slide.lh-foto::before { background: color-mix(in srgb, var(--pDarkColor) calc(var(--lpGelap, .88) * 91%), transparent); } }
+
+/* ---- tinggi slide hero tetap (appLanding.hero.tinggi dan tinggiPonsel): semua slide sama tinggi, halaman tidak naik turun saat slide berganti.
+   --lpT/--lpTp diisi landing.js dari config; --lpH juga dinaikkan landing.js bila teks tidak muat. Bawaan 560px (desktop) dan 680px (layar <= 700px). ---- */
+.lp-solo { --lpH: var(--lpT, 560px); }
+@media screen and (max-width: 700px) { .lp-solo { --lpH: var(--lpTp, 680px); } }
+.lp-solo .lp-slider { min-height: var(--lpH); }
+.lp-solo .lp-slide { height: var(--lpH); box-sizing: border-box; }
+
+/* ---- testimoni dan kontak (bagian testimoni, kontak) ---- */
+.lp-kutip { font-style: italic; font-size: 1.05rem; line-height: 1.6; }
+.lp-peran { color: var(--pMuted); }
+
+/* ---- gerak (appLanding.gerak): parallax dan interaksi, opt-in lewat kelas pada .lp-solo; tanpa opsi = tampilan lama ---- */
+.lp-slide.lh-foto { overflow: hidden; }   /* foto 130% tinggi: potong di tepi slide agar tidak meluber ke bagian lain */
+.lp-g-hero .lp-foto { inset: -20% 0 auto 0; bottom: auto; height: 140%; transform: translate3d(0, var(--gy, 0px), 0); will-change: transform; }
+.lp-g-zoom .lp-foto { transform: scale(var(--gz, 1)); transform-origin: center; will-change: transform; }
+.lp-g-hero .lp-hero-bg, .lp-g-latar .lp-latar { transform: translate3d(0, var(--gy, 0px), 0); will-change: transform; }
+.lp-g-kartu .card.shadow:not(.lp-diam) { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); transition: transform .18s ease-out, box-shadow .2s; }
+.lp-g-kartu .card.shadow:hover { will-change: transform; }
+.lp-g-kartu .card.shadow:hover { animation: none; }
+.lp-g-teks .lp-slide-text { transform: translate3d(0, var(--gy, 0px), 0); opacity: var(--go, 1); will-change: transform, opacity; }
+.lp-g-teks .lp-section .lp-pill { display: inline-block; }
+.lp-g-teks .lp-section .lp-pill, .lp-g-teks .lp-section h2, .lp-g-teks .lp-section .lp-sub { transform: translate3d(0, var(--gy, 0px), 0); will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .lp-g-zoom .lp-foto, .lp-g-hero .lp-foto, .lp-g-hero .lp-hero-bg, .lp-g-latar .lp-latar, .lp-g-kartu .card.shadow { transform: none; transition: none; } .lp-g-teks .lp-slide-text, .lp-g-teks .lp-section .lp-pill, .lp-g-teks .lp-section h2, .lp-g-teks .lp-section .lp-sub { transform: none; opacity: 1; } }
